@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hayet Derdour — Portfolio</title>
+  <meta name="description" content="Portfolio of Hayet Derdour — Full‑Stack Developer (Web, Data/AI, Cloud/DevOps). Projects, skills, experience, education, and contact." />
+  <script>
+    // Apply saved theme ASAP to avoid flash
+    (()=>{try{const t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter','ui-sans-serif','system-ui'] },
+          colors: { primary: {50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca',800:'#3730a3',900:'#312e81'} },
+          boxShadow:{ soft:'0 10px 30px -12px rgba(0,0,0,.25)' },
+          backgroundImage:{
+            grid:'linear-gradient(to right, rgba(99,102,241,.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(99,102,241,.12) 1px, transparent 1px)',
+            glow:'radial-gradient(800px 400px at var(--mx,60%) var(--my,20%), rgba(100,116,255,.12), transparent 60%)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root{--mx:60%;--my:20%}
+    [data-reveal]{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+    [data-reveal].show{opacity:1;transform:none}
+    .blob{position:absolute;filter:blur(42px);opacity:.55;mix-blend:overlay}
+    .float{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .pulse{animation:pulseGlow 3s ease-in-out infinite}
+    @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,.5)}50%{box-shadow:0 0 40px 0 rgba(99,102,241,.35)}}
+    .tag{padding:.25rem .5rem;border-radius:.5rem;background:rgba(148,163,184,.2)}
+    /* animated tech grid */
+    .tech-grid{background-size:24px 24px,24px 24px;animation:gridMove 24s linear infinite}
+    @keyframes gridMove{0%{background-position:0 0,0 0}100%{background-position:480px 0,0 480px}}
+    /* gradient text */
+    .grad-text{background:linear-gradient(90deg,#818cf8,#a78bfa,#22d3ee,#818cf8);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s ease-in-out infinite}
+    @keyframes shine{0%{background-position:0% 0}50%{background-position:100% 0}100%{background-position:0% 0}}
+    /* neon underline on hover */
+    .link-neon:hover{text-shadow:0 0 12px rgba(99,102,241,.6)}
+    /* card accent border */
+    .card{position:relative}
+    .card::before{content:"";position:absolute;inset:-1px;border-radius:1rem;padding:1px;background:linear-gradient(120deg,rgba(99,102,241,.6),rgba(217,70,239,.5),rgba(34,211,238,.5));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.0;transition:opacity .25s}
+    .card:hover::before{opacity:.8}
+  </style>
+</head>
+<body class="bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100">
+  <!-- Tech backdrop -->
+  <div class="fixed inset-0 -z-20 tech-grid bg-grid"></div>
+  <div class="fixed inset-0 -z-10 bg-glow"></div>
+  <div class="blob -z-10 top-10 left-10 w-64 h-64 rounded-full bg-primary-400/30"></div>
+  <div class="blob -z-10 bottom-10 right-10 w-72 h-72 rounded-full bg-fuchsia-400/30"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-white/70 dark:bg-slate-950/60 border-b border-slate-200/60 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="font-extrabold tracking-tight text-xl">Hayet<span class="text-primary-600">.</span></a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#about" class="hover:text-primary-600 link-neon">About</a>
+        <a href="#skills" class="hover:text-primary-600 link-neon">Skills</a>
+        <a href="#projects" class="hover:text-primary-600 link-neon">Projects</a>
+        <a href="#experience" class="hover:text-primary-600 link-neon">Experience</a>
+        <a href="#education" class="hover:text-primary-600 link-neon">Education</a>
+        <a href="#contact" class="hover:text-primary-600 link-neon">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-primary-600 text-white text-sm font-medium shadow-soft hover:bg-primary-700 pulse">Hire me</a>
+        <button id="themeToggle" aria-label="Toggle theme" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden dark:inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364-1.414-1.414M7.05 7.05 5.636 5.636m12.728 0-1.414 1.414M7.05 16.95l-1.414 1.414"/><circle cx="12" cy="12" r="4"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-2 gap-10 items-center">
+      <div data-reveal class="space-y-6">
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight grad-text">Full‑Stack Developer · Web • Data/AI • Cloud</h1>
+        <p class="text-slate-600 dark:text-slate-300 text-lg">I design, build and ship modern web products: fast front‑ends, robust APIs, and cloud‑native deployments. I care about clean architecture, DX, accessibility, and measurable impact in production.</p>
+        <div class="flex gap-3">
+          <a href="#projects" class="px-4 py-2 rounded-xl bg-primary-600 text-white font-medium shadow-soft hover:bg-primary-700">See projects</a>
+          <a href="#contact" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-medium hover:bg-slate-50 dark:hover:bg-slate-800">Get in touch</a>
+        </div>
+        <div class="text-sm text-slate-500 dark:text-slate-400">Paris • Open to hybrid/remote • Immediate availability</div>
+      </div>
+      <div data-reveal class="justify-self-center float">
+        <div class="relative w-56 h-56 md:w-64 md:h-64 rounded-2xl overflow-hidden shadow-soft ring-1 ring-slate-200 dark:ring-slate-700">
+          <img src="./photo-hayet.jpg" alt="Portrait of Hayet" class="w-full h-full object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About (tech-focused, no skills list) -->
+  <section id="about" class="py-16 border-t border-slate-200/60 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-10 items-start">
+      <h2 class="text-2xl font-bold">About</h2>
+      <div class="md:col-span-2 space-y-4 text-slate-600 dark:text-slate-300">
+        <p>I specialise in building **maintainable** front‑ends and **scalable** back‑ends, then taking them to the cloud with automated CI/CD. I favour type‑safe code, reusable components, pragmatic testing, and observability from day one.</p>
+        <p>Recent focus: state management patterns, API design (REST/JSON), authentication/authorisation, containerisation (Docker), orchestration (Kubernetes), and experiment‑driven ML features when they truly add value.</p>
+        <div class="flex flex-wrap gap-3 pt-2 text-sm items-center">
+          <a href="/Hayet-DERDOUR-CV.pdf" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-medium">Download CV (PDF)</a>
+          <a class="underline hover:no-underline" href="mailto:derdourhayet@gmail.com" id="emailLink">derdourhayet@gmail.com</a>
+          <button id="copyEmail" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700">Copy email</button>
+          <a class="underline hover:no-underline" href="https://linkedin.com/in/hayet-derdour" target="_blank" rel="noreferrer">LinkedIn</a>
+          <span class="inline-flex items-center gap-2 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">📞 +33 7 64 26 95 55</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills (kept separate) -->
+  <section id="skills" class="py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl font-bold mb-6">Key skills</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft hover:-translate-y-1 transition" data-reveal>
+          <h3 class="font-semibold mb-2">Frontend</h3>
+          <p class="text-sm">React/Next, Tailwind, accessibility, design systems, performance</p>
+        </div>
+        <div class="card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft hover:-translate-y-1 transition" data-reveal>
+          <h3 class="font-semibold mb-2">Backend</h3>
+          <p class="text-sm">Node/Express, Python/FastAPI, REST, auth, testing</p>
+        </div>
+        <div class="card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft hover:-translate-y-1 transition" data-reveal>
+          <h3 class="font-semibold mb-2">Data & AI</h3>
+          <p class="text-sm">Feature engineering, classical ML, evaluation, Plotly viz</p>
+        </div>
+        <div class="card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft hover:-translate-y-1 transition" data-reveal>
+          <h3 class="font-semibold mb-2">DevOps</h3>
+          <p class="text-sm">Docker, Kubernetes, CI/CD (GitHub Actions), IaC</p>
+        </div>
+        <div class="card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft hover:-translate-y-1 transition" data-reveal>
+          <h3 class="font-semibold mb-2">Databases</h3>
+          <p class="text-sm">MySQL, PostgreSQL, MariaDB, MongoDB</p>
+        </div>
+        <div class="card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft hover:-translate-y-1 transition" data-reveal>
+          <h3 class="font-semibold mb-2">Cloud</h3>
+          <p class="text-sm">AWS & Azure basics, Vercel/Netlify</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects (5 most important, no images, no code/demo links) -->
+  <section id="projects" class="py-16 border-t border-slate-200/60 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-end justify-between mb-6">
+        <h2 class="text-2xl font-bold">Selected projects</h2>
+        <span class="text-sm text-slate-500">Top 5</span>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="card p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft hover:-translate-y-1 transition" data-reveal>
+          <h3 class="font-semibold text-lg">Pokédex web app</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Interactive SPA using PokéAPI. Browse, search, and manage a personal Pokédex with persistent <code>localStorage</code>.</p>
+          <div class="flex flex-wrap gap-2 text-xs pt-2"><span class="tag">React</span><span class="tag">Axios</span><span class="tag">REST</span></div>
+        </article>
+        <article class="card p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft hover:-translate-y-1 transition" data-reveal>
+          <h3 class="font-semibold text-lg">AI‑enabled backend on Kubernetes</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">MySQL with persistent volumes, HPA autoscaling, dedicated AI pod for real‑time predictions, plus scheduled jobs.</p>
+          <div class="flex flex-wrap gap-2 text-xs pt-2"><span class="tag">K8s</span><span class="tag">MySQL</span><span class="tag">Python</span><span class="tag">DevOps</span></div>
+        </article>
+        <article class="card p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft hover:-translate-y-1 transition" data-reveal>
+          <h3 class="font-semibold text-lg">NLP chatbot</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Intent detection with NLTK + Dialogflow, REST APIs for real‑time replies and context handling.</p>
+          <div class="flex flex-wrap gap-2 text-xs pt-2"><span class="tag">Python</span><span class="tag">NLTK</span><span class="tag">Dialogflow</span></div>
+        </article>
+        <article class="card p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft hover:-translate-y-1 transition" data-reveal>
+          <h3 class="font-semibold text-lg">Belgian companies lookup</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Open‑data from KBO/BCE with CSV imports, advanced filters, profiles, wishlists, and automated scraping.</p>
+          <div class="flex flex-wrap gap-2 text-xs pt-2"><span class="tag">React</span><span class="tag">Node</span><span class="tag">Express</span><span class="tag">MongoDB</span></div>
+        </article>
+        <article class="card p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft hover:-translate-y-1 transition" data-reveal>
+          <h3 class="font-semibold text-lg">Olympics 2024 predictions site</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Data pipeline + ML models served via Flask API, React front‑end with interactive Plotly charts, MariaDB, Docker.</p>
+          <div class="flex flex-wrap gap-2 text-xs pt-2"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">scikit‑learn</span><span class="tag">Plotly</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl font-bold mb-6">Experience</h2>
+      <div class="space-y-4">
+        <div class="card p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900" data-reveal>
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">Full‑Stack & AI Developer — Apprenticeship • TeamDrive Solutions</h3>
+            <span class="text-sm text-slate-500">Dec 2024 – Nov 2025 • France</span>
+          </div>
+          <ul class="mt-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5 space-y-1">
+            <li>Driving‑school management app in production (500+ users)</li>
+            <li>OpenAI‑based chatbot (reduced support tickets)</li>
+            <li>MySQL optimisation & backend refactor (faster response times)</li>
+            <li>CI/CD pipeline with GitHub Actions</li>
+          </ul>
+        </div>
+        <div class="card p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900" data-reveal>
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">C#/.NET Developer — Intern • Ateliers</h3>
+            <span class="text-sm text-slate-500">Feb 2024 – Aug 2024 • France</span>
+          </div>
+          <ul class="mt-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5 space-y-1">
+            <li>ERP modules: stock, invoicing, clients</li>
+            <li>RFID for real‑time traceability</li>
+            <li>Azure deploy with Terraform</li>
+            <li>Power BI dashboards on Azure MySQL</li>
+          </ul>
+        </div>
+        <div class="card p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900" data-reveal>
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">Python Developer — Intern • Néo‑Data</h3>
+            <span class="text-sm text-slate-500">Oct 2022 – Mar 2023 • Algeria</span>
+          </div>
+          <ul class="mt-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5 space-y-1">
+            <li>Automated data collection & cleaning</li>
+            <li>Real‑time Power BI dashboards</li>
+            <li>Predictive models with scikit‑learn</li>
+            <li>Automated analytics reports</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="py-16 border-t border-slate-200/60 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-10 items-start">
+      <h2 class="text-2xl font-bold">Education</h2>
+      <div class="md:col-span-2 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-semibold">Master — Big Data & Artificial Intelligence (IPSSI)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Oct 2023 – Nov 2025 • France</p>
+          </div>
+          <span class="text-sm px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">AI • Cloud • DevOps</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-semibold">Master — Information Systems Engineering</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Sep 2022 – Jun 2023 • Algeria</p>
+          </div>
+          <span class="text-sm px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Systems & Data</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-10 items-start">
+        <div>
+          <h2 class="text-2xl font-bold mb-3">Contact</h2>
+          <p class="text-slate-600 dark:text-slate-300 mb-6">Project, opportunity, idea? I reply fast. Email works best for a first contact.</p>
+          <div class="space-y-2 text-sm">
+            <p><strong>Email:</strong> <a class="underline hover:no-underline" href="mailto:derdourhayet@gmail.com">derdourhayet@gmail.com</a></p>
+            <p><strong>LinkedIn:</strong> <a class="underline hover:no-underline" href="https://linkedin.com/in/hayet-derdour" target="_blank" rel="noreferrer">/in/hayet-derdour</a></p>
+            <p><strong>Phone:</strong> +33 7 64 26 95 55</p>
+            <p><strong>Availability:</strong> Paris (hybrid) — immediate</p>
+          </div>
+        </div>
+        <form name="contact" method="POST" data-netlify="true" class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft">
+          <input type="hidden" name="form-name" value="contact" />
+          <div class="grid gap-4">
+            <div>
+              <label class="text-sm" for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2" required/>
+            </div>
+            <div>
+              <label class="text-sm" for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2" required/>
+            </div>
+            <div>
+              <label class="text-sm" for="msg">Message</label>
+              <textarea id="msg" name="message" rows="4" placeholder="Tell me about your project" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2" required></textarea>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-primary-600 text-white font-medium hover:bg-primary-700">Send</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 border-t border-slate-200/60 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <p>© <span id="year"></span> Hayet Derdour. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="#about" class="hover:text-slate-700 dark:hover:text-slate-200">About</a>
+        <a href="#projects" class="hover:text-slate-700 dark:hover:text-slate-200">Projects</a>
+        <a href="#contact" class="hover:text-slate-700 dark:hover:text-slate-200">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const io = new IntersectionObserver((els)=>{ els.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); }) }, {threshold:.1});
+    document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+    // Theme toggle
+    const root=document.documentElement; 
+    document.getElementById('themeToggle').addEventListener('click',()=>{
+      root.classList.toggle('dark');
+      localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light');
+    });
+
+    // Glow mouse spotlight
+    const glow=document.querySelector('.bg-glow');
+    window.addEventListener('mousemove',(e)=>{
+      const x=(e.clientX/window.innerWidth*100).toFixed(2);
+      const y=(e.clientY/window.innerHeight*100).toFixed(2);
+      document.documentElement.style.setProperty('--mx',x+'%');
+      document.documentElement.style.setProperty('--my',y+'%');
+    });
+
+    // Year
+    document.getElementById('year').textContent=new Date().getFullYear();
+
+    // Copy email
+    const copyBtn=document.getElementById('copyEmail'); if(copyBtn){
+      copyBtn.addEventListener('click',()=>{navigator.clipboard.writeText('derdourhayet@gmail.com');copyBtn.textContent='Copied ✔';setTimeout(()=>copyBtn.textContent='Copy email',1200)});
+    }
+  </script>
+</body>
+</html>
